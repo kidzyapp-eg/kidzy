@@ -1,0 +1,11 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import App from './App.jsx';
+import Defs from './icons/Defs.jsx';
+import './css/tokens-base.css';
+import './css/screens.css';
+import './css/motion.css';
+import './css/landing.css';
+import './css/icons.css';
+import './fx.js';
+createRoot(document.getElementById('root')).render(<><Defs/><App/></>);
