@@ -172,12 +172,13 @@ function DocMode({s,k}){
 }
 
 /* ---------- food ---------- */
+const FILLI=['lunch','apple','berry','chick'],FILLC=['#fff3d6','#ffe3ec','#e3f6ff','#e9fbe9'];
 function Food({k}){
   const [t,setT]=useState('lunch');const m=ageMonths(k.dob);
   const names={meals:'وجبات',snacks:'سناكس',lunch:'لانش بوكس'};
   return <><Head title="أكل صحي"/><div className="seg">{Object.entries(names).map(([id,x])=><button key={id} className={t===id?'on':''} onClick={()=>setT(id)}>{x}</button>)}</div>
    {m<6&&<div className="card note">قبل 6 شهور: رضاعة فقط. اسألي دكتور الأطفال قبل أي أكل.</div>}
-   <div className="foodgrid">{FOODS[t].map(f=><div key={f.t} className="card food"><b>{f.t}</b><p>{f.d}</p><small><Ic n="cal"/> {f.min} دقيقة · <span className="tagp">{f.tag}</span></small></div>)}</div>
+   <div className="foodgrid">{FOODS[t].map((f,i)=><div key={f.t} className="card food"><span className="food-ill" style={{'--fc':FILLC[i%4]}}><Ill n={FILLI[i%4]} size={40}/></span><div className="food-tx"><b>{f.t}</b><p>{f.d}</p><small><Ic n="clock"/> {f.min} دقيقة · <span className="tagp">{f.tag}</span></small></div></div>)}</div>
    <div className="card note" style={{marginTop:14}}>{ALLERGY_NOTE}</div></>;
 }
 
@@ -202,7 +203,7 @@ function Rem({s,up,back}){
   const add=()=>{if(!t.trim())return;up(x=>({...x,reminders:[...x.reminders,{id:'r'+Date.now(),t:t.trim(),when:w||'عند الحاجة',icon:'bell'}]}));setT('');setW('');};
   const del=id=>up(x=>({...x,reminders:x.reminders.filter(r=>r.id!==id)}));
   const tg=id=>up(x=>({...x,done:{...x.done,[id+today()]:!x.done[id+today()]}}));
-  return <><Head title="تذكيرات" back={back}/>{s.reminders.map(r=><div key={r.id} className="card rem"><button className="chk" onClick={()=>tg(r.id)}>{s.done[r.id+today()]&&<Ic n="check"/>}</button><div><b><Ic n="bell"/>  {r.t}</b><small>{r.when}</small></div><button className="x" onClick={()=>del(r.id)}>×</button></div>)}
+  return <><Head title="تذكيرات" back={back}/>{s.reminders.map(r=><div key={r.id} className="card rem"><button className="chk" onClick={()=>tg(r.id)}>{s.done[r.id+today()]&&<Ic n="check"/>}</button><div><b><Ic n={r.icon||'bell'}/>  {r.t}</b><small>{r.when}</small></div><button className="x" onClick={()=>del(r.id)}>×</button></div>)}
    <div className="card form"><input className="inp" placeholder="تذكير جديد" value={t} onChange={e=>setT(e.target.value)}/><input className="inp" placeholder="الميعاد (مثلا يوميا 9 ص)" value={w} onChange={e=>setW(e.target.value)}/><button className="btn wide" onClick={add}>+ إضافة</button></div><p className="src">التنبيهات على الهاتف هتتفعل مع نسخة الأندرويد.</p></>;
 }
 function Miles({s,k,up,back}){const d=s.miles[k.id]||{};const m=ageMonths(k.dob);
