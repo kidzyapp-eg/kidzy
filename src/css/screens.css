@@ -126,3 +126,5 @@
 .shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .burst{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:center;align-items:center}.burst span{position:absolute;font-size:34px;animation:burst .9s both;--a:calc(var(--i)*72deg)}
 @keyframes burst{from{transform:rotate(var(--a)) translateY(0) scale(.3)}to{transform:rotate(var(--a)) translateY(-120px) scale(1.2);opacity:0}}
+
+.food{display:flex;gap:12px;align-items:flex-start}.food-ill{flex:none;width:54px;height:54px;border-radius:16px;background:var(--fc,#fff3d6);display:flex;align-items:center;justify-content:center}.food-tx{min-width:0}.food-tx p{margin:2px 0 6px}
