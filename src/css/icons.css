@@ -1,0 +1,42 @@
+/* Custom icon and illustration styling */
+/* ===== custom icon system ===== */
+.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic .ic-a{fill:currentColor;fill-opacity:.17;stroke:none;transition:fill-opacity .25s}.ic .ic-s{fill:none}.ic .ic-d{fill:var(--ac,#ffb02e);stroke:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+:root{--ac:#ffb02e}[data-theme=boy]{--ac:#ff7ab0}
+.nv:hover .ic .ic-a,.nv.on .ic .ic-a,.nav button.on .ic .ic-a{fill-opacity:.32}.nv.on .ic .ic-a{fill:#fff;fill-opacity:.3}.nv.on .ic .ic-d{fill:#fff}
+.nav button:hover .ic .ic-d,.nv:hover .ic .ic-d,.li:hover .ic .ic-d{transform:scale(1.7)}
+.ill{display:block;overflow:visible;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.tile-ill{display:block;margin:-4px 0 6px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}.tile:hover .tile-ill{transform:translateY(-6px) rotate(-6deg) scale(1.12)}
+.tile-ill .ill{animation:hfloat 4.2s ease-in-out infinite}
+.gcard .ill{animation:hfloat 3.4s ease-in-out infinite;position:relative;filter:drop-shadow(0 8px 10px #0002)}.gcard:hover .ill{transform:scale(1.18) rotate(-6deg)}
+.gcard span{font-size:inherit}
+.bn-e .ill{filter:drop-shadow(0 10px 14px #0004)}.bn-e{font-size:0}
+.ck{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);vertical-align:middle;margin-inline-end:6px;transition:.3s;background:#fff}.ck.on{background:var(--grad);border-color:transparent;color:#fff}.ck .ic{width:14px;height:14px;stroke-width:3}
+.chk .ic{width:18px;height:18px;stroke-width:3}.okk{display:inline-grid;color:var(--c1)}.okk .ic{width:22px;height:22px;stroke-width:3}
+.li .ic{width:26px;height:26px}.li .bd{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;color:#fff;font-size:26px;position:relative;box-shadow:0 8px 16px color-mix(in srgb,var(--c1) 25%,transparent)}.li .bd .ic-a{fill:#fff;fill-opacity:.25}.li .bd .ic-d{fill:#fff}
+.tip .bd .ic-a{fill:#fff;fill-opacity:.3}.tip .bd .ic-d{fill:#fff}
+.card.warn .ic{width:20px;height:20px;color:#e0344b;vertical-align:-4px}
+.gender button{display:flex;flex-direction:column;align-items:center;gap:4px}
+.onb-art ul li{display:flex;align-items:center;gap:10px}
+.l-marq i .ill{display:inline-block;vertical-align:middle;animation:spark 2.4s ease-in-out infinite}.l-grid article span{background:none!important;box-shadow:none!important;width:auto;height:auto}
+.l-float b .ill{display:block}.l-float b{display:grid}
+.g-word{font-size:76px;font-weight:900;line-height:1.2;color:var(--ink)}.g-word b{color:var(--c1);display:inline-block;animation:pop 1.6s infinite}
+.burst span .ill{display:block}
+.g-count .ill{filter:drop-shadow(0 4px 6px #0002)}.g-ball{background:none!important;box-shadow:none!important}
+.g-say{display:flex;align-items:center;justify-content:center;gap:8px}.g-card .big-e{display:block}
+.mem span{display:grid;place-items:center}
+.who b .ic,.rem b .ic{width:18px;height:18px;vertical-align:-3px}
+.toast{display:flex;align-items:center;gap:6px}
+.nv .ic{width:24px;height:24px}.nav button .ic{width:27px;height:27px}.nav button small{margin-top:2px}
+.ic .ic-a{fill-opacity:.24}.ic{stroke-width:1.9}
+.li .bd .ic{width:28px;height:28px;stroke:#fff}.li .bd .ic-a{fill:#fff;fill-opacity:.28}
+.tip .bd .ic{width:24px;height:24px;stroke:#fff}
+.chip .ic{width:19px;height:19px}.chip.star .ic-a{fill:#ffc53d;fill-opacity:1}.chip.star .ic-s{stroke:#f09a00}.chip.fire .ic-a{fill:#ff8a3d;fill-opacity:1}.chip.fire .ic-s{stroke:#e8541c}.chip.fire .ic-d{fill:#ffe27a}
+.hero .chip.star .ic-a{fill:#ffe27a}.hero .chip.star .ic-s{stroke:#fff}.hero .chip.fire .ic-s{stroke:#fff}
+.nv.on .ic-s,.nv.on .ic{stroke:#fff}.nav button.on{color:var(--c1)}
+.head .back .ic{width:22px;height:22px}.tile .go{width:18px;height:18px}
+.btn .ic{width:20px;height:20px}
+.bn-t button .ic{width:16px;height:16px;stroke:#1b1330}
+.land .ic{stroke:#fff}
+.nv .ic{width:25px!important;height:25px!important}.nav button .ic{width:27px!important;height:27px!important}
+.li .bd .ic{width:30px!important;height:30px!important}.tip .bd .ic{width:26px!important;height:26px!important}
