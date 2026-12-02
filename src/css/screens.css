@@ -128,3 +128,6 @@
 @keyframes burst{from{transform:rotate(var(--a)) translateY(0) scale(.3)}to{transform:rotate(var(--a)) translateY(-120px) scale(1.2);opacity:0}}
 
 .food{display:flex;gap:12px;align-items:flex-start}.food-ill{flex:none;width:54px;height:54px;border-radius:16px;background:var(--fc,#fff3d6);display:flex;align-items:center;justify-content:center}.food-tx{min-width:0}.food-tx p{margin:2px 0 6px}
+
+.acct{margin-top:14px}.acct-t{display:flex;align-items:center;gap:8px;font-size:16px}.acct-p{color:var(--ink2);font-size:14px;margin:8px 0 4px}.acct-in{display:flex;gap:12px;align-items:center}.acct-in img{width:44px;height:44px;border-radius:50%}.acct-in small{color:var(--ink2);display:block}.gbtn{background:#fff;color:var(--ink);box-shadow:none;border:1.5px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:center}
+.acct-t .ic{width:20px;height:20px;flex:none;margin-inline-end:2px}
