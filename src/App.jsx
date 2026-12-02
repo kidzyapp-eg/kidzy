@@ -1,6 +1,7 @@
 import React,{useState,useMemo,useEffect} from 'react';
 import {useStore,kid,addPlay,screenToday,today} from './store.js';
 import {VACCINES,CHARACTERS,FOODS,QA,MILESTONES,FACTS,ALLERGY_NOTE,ageMonths,ageText} from './data.js';
+import {loginGoogle,logout,useUser} from './firebase.js';
 import {GAMES,say} from './games.jsx';
 import Char from './Char.jsx';
 import Ic from './icons/Ic.jsx';
@@ -194,7 +195,7 @@ function More({s,k,up,sub,go}){
   if(v==='kids')return W(<Kids s={s} up={up} back={()=>setV(null)}/>);
   const items=[['ai','bot','المساعد الذكي (تجريبي)','b4'],['qa','help','أسئلة وأجوبة','b2'],['rem','bell','تذكيرات','b3'],['miles','trophy','مراحل النمو','b5'],['char','smile','رفيق '+k.name,'b6'],['kids','users','الأطفال والحساب','b1']];
   return <><Head title="المزيد"/><div className="list">{items.map(([id,e,t,b])=><button key={id} className="li" onClick={()=>setV(id)}><span className={'bd '+b}><Ic n={e}/></span><b>{t}</b><Ic n="ch" cls="ch"/></button>)}</div>
-   <div className="card note" style={{marginTop:14}}>الذكاء الاصطناعي للأسئلة وتسجيل الدخول بجوجل ومزامنة الحساب بين الموقع والتطبيق: قيد التجهيز.</div></>;
+   <div className="card note" style={{marginTop:14}}>تسجيل الدخول بجوجل والمزامنة شغالين من صفحة الأطفال والحساب. المساعد الذكي حاليا تجريبي.</div></>;
 }
 function QAView({back}){const [q,setQ]=useState('');const [o,setO]=useState(null);const L=QA.filter(x=>!q||(x.q+x.a).includes(q));
   return <><Head title="أسئلة وأجوبة" back={back}/><input className="inp" placeholder="ابحثي..." value={q} onChange={e=>setQ(e.target.value)}/>{L.map((x,i)=><div key={i} className={'card acc '+(o===i?'open':'')}><button onClick={()=>setO(o===i?null:i)}><b>{x.q}</b><i>{o===i?'−':'+'}</i></button>{o===i&&<p>{x.a}</p>}</div>)}{!L.length&&<div className="card note">مفيش نتيجة.</div>}<div className="card warn"><Ic n="alert"/> اطلبي الطوارئ فورا: صعوبة تنفس، تشنج، شفايف زرقا، خمول شديد، أو رضيع أقل من 3 شهور بحرارة 38+.</div><p className="src">معلومات عامة للتوعية وليست بديلا عن الطبيب.</p></>;}
@@ -210,10 +211,21 @@ function Miles({s,k,up,back}){const d=s.miles[k.id]||{};const m=ageMonths(k.dob)
   const tg=x=>up(z=>({...z,miles:{...z.miles,[k.id]:{...(z.miles[k.id]||{}),[x]:!(z.miles[k.id]||{})[x]}}}));
   return <><Head title="مراحل النمو" back={back}/>{MILESTONES.map(x=><div key={x.m} className={'card rem '+(x.m>m+3?'dim':'')}><button className="chk" onClick={()=>tg(x.m)}>{d[x.m]&&<Ic n="check"/>}</button><div><b>{x.t}</b><small>غالبا عند ~{x.m} شهر</small></div></div>)}<p className="src">كل طفل بيتطور بسرعته. لو في قلق راجعي دكتور الأطفال.</p></>;}
 function CharPick({k,up,back}){return <><Head title="اختاري الرفيق" back={back}/><div className="chars big">{CHARACTERS.map(x=><button key={x.id} className={k.char===x.id?'on':''} onClick={()=>{up(s=>({...s,kids:s.kids.map(z=>z.id===k.id?{...z,char:x.id}:z)}));say(x.name);}}><Char c={x} size={90}/><small>{x.name}</small></button>)}</div></>;}
+function AccountCard(){const u=useUser();const [busy,setBusy]=useState(false);const [err,setErr]=useState('');
+ const go=async()=>{setBusy(true);setErr('');try{await loginGoogle();}catch{setErr('ماتسجلش الدخول. جربي تاني.');}setBusy(false);};
+ return <div className="card acct">{u?
+  <><div className="acct-in">{u.photo?<img src={u.photo} alt="" referrerPolicy="no-referrer"/>:<Ic n="users"/>}<div><b>{u.name||'حسابي'}</b><small>{u.email}</small></div></div>
+  <p className="src">المزامنة شغالة: بيانات أطفالك محفوظة في حسابك وهتظهر على الموقع والتطبيق بنفس الحساب.</p>
+  <button className="btn wide ghost" onClick={logout}>تسجيل الخروج</button></>
+  :<><b className="acct-t"><Ic n="users"/> حسابك والمزامنة</b>
+  <p className="acct-p">سجلي الدخول بجوجل عشان تحفظي بيانات أطفالك وتزامنيها بين الموقع والتطبيق.</p>
+  <button className="btn wide gbtn" onClick={go} disabled={busy}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg><span>{busy?'جاري تسجيل الدخول...':'تسجيل الدخول بجوجل'}</span></button>
+  {err&&<p className="src" style={{color:'#d33'}}>{err}</p>}</>}</div>;
+}
 function Kids({s,up,back}){const [adding,setAdding]=useState(false);const [f,setF]=useState({name:'',dob:'',gender:'girl'});
   const add=()=>{if(!f.name||!f.dob)return;up(x=>{const id='k'+Date.now();return {...x,kids:[...x.kids,{id,name:f.name,dob:f.dob,gender:f.gender,char:'bear'}],active:id};});setAdding(false);};
   return <><Head title="الأطفال" back={back}/>{s.kids.map(x=><button key={x.id} className={'card kidrow '+(s.active===x.id?'on':'')} onClick={()=>up(z=>({...z,active:x.id}))}><Char c={charOf(x)} size={48}/><div><b>{x.name}</b><small>{ageText(x.dob)}</small></div>{s.active===x.id&&<span className="okk"><Ic n="check"/></span>}</button>)}
-   {adding?<div className="card form"><input className="inp" placeholder="الاسم" value={f.name} onChange={e=>setF({...f,name:e.target.value})}/><input className="inp" type="date" max={today()} value={f.dob} onChange={e=>setF({...f,dob:e.target.value})}/><div className="gender sm"><button className={f.gender==='girl'?'on pink':'pink'} onClick={()=>setF({...f,gender:'girl'})}>بنت</button><button className={f.gender==='boy'?'on blue':'blue'} onClick={()=>setF({...f,gender:'boy'})}>ولد</button></div><button className="btn wide" onClick={add}>إضافة</button></div>:<button className="btn wide" onClick={()=>setAdding(true)}>+ إضافة طفل</button>}</>;}
+   {adding?<div className="card form"><input className="inp" placeholder="الاسم" value={f.name} onChange={e=>setF({...f,name:e.target.value})}/><input className="inp" type="date" max={today()} value={f.dob} onChange={e=>setF({...f,dob:e.target.value})}/><div className="gender sm"><button className={f.gender==='girl'?'on pink':'pink'} onClick={()=>setF({...f,gender:'girl'})}>بنت</button><button className={f.gender==='boy'?'on blue':'blue'} onClick={()=>setF({...f,gender:'boy'})}>ولد</button></div><button className="btn wide" onClick={add}>إضافة</button></div>:<button className="btn wide" onClick={()=>setAdding(true)}>+ إضافة طفل</button>}<AccountCard/></>;}
 
 /* ---------- AI assistant (beta) ---------- */
 // الخادم الحقيقي (Gemini عبر Firebase) يتوصل لاحقا في window.kidzyAI. لحد ما يتوصل بيرد من مكتبة الأسئلة.
