@@ -1,0 +1,8 @@
+/* Design tokens, themes (girl/boy), reset and typography */
+:root{--c1:#ec4f8a;--c2:#ffb3d1;--c3:#fff0f6;--c4:#ffd9e8;--bg:#f7f5fa;--ink:#271a2b;--ink2:#6f6475;--line:rgba(40,20,60,.08);--grad:linear-gradient(135deg,#ff7aa8 0%,#ec4f8a 55%,#ff8a6b 110%);--card:#fff;--sh:0 10px 26px rgba(236,79,138,.22);--shc:0 1px 2px rgba(40,20,60,.05),0 10px 30px rgba(40,20,60,.06);--r:22px}
+[data-theme=boy]{--c1:#2b79f5;--c2:#a9d1ff;--c3:#eef5ff;--c4:#d8e8ff;--bg:#f3f6fb;--ink:#17233d;--ink2:#5f6f8a;--line:rgba(20,40,90,.09);--grad:linear-gradient(135deg,#4eb0ff 0%,#2b79f5 55%,#6a5cf0 110%);--sh:0 10px 26px rgba(43,121,245,.24)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo','Noto Color Emoji','Noto Sans Arabic',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body:before{content:'';position:fixed;inset:0 0 auto 0;height:340px;background:radial-gradient(900px 300px at 85% -10%,var(--c4),transparent 70%),radial-gradient(700px 260px at 5% -20%,var(--c3),transparent 70%);pointer-events:none;z-index:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
